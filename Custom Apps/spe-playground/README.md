@@ -3,8 +3,12 @@
 A dependency-free, browser-only learning app: understand how one contract matter
 maps to one SharePoint Embedded container, try the local Demo, and follow a
 real-app build roadmap. Original application code is governed by the repository's
-[MIT license](../../LICENSE). This is a static V1 extension of the
-existing Demo, not a deployed service or tenant-connected client.
+[MIT license](../../LICENSE).
+
+**Sample scope:** This is a static learning sample, not a Microsoft-supported
+tool, deployed service, or tenant-connected client. The walkthrough and build
+guidance live beside the code in this README and the included guide; no separate
+Learn article is required to use it.
 
 ## Run locally
 
@@ -26,6 +30,22 @@ No install, build, external dependency, CDN, font request, app registration, Gra
 traffic, tenant operation, assistant/model call, or deployment is involved. No
 hosted URL is provided. Publishing Learn documentation does not deploy this
 application.
+
+## Choose your learning path
+
+- **Understand the model:** Start with the [storage model](index.html#understand).
+  One matter maps to one container; real documents would be DriveItems.
+- **Try without tenant setup:** Follow [Try the example](#try-the-example) to
+  prepare a request, explicitly Run, inspect its state effect, and reset.
+- **Plan a real app:** Use [From this sample to a real app](#from-this-sample-to-a-real-app)
+  and the [in-place build guide](guide.html#build-sequence). These are planning
+  checkpoints, not actions performed by the static sample.
+- **Prepare customer onboarding:** Use
+  [Customer handoff and validation](#customer-handoff-and-validation) to separate
+  developer responsibilities from customer-admin work.
+
+After starting the local server, use its header and section links to read the
+rendered Demo and guide. Opening either HTML file directly is unsupported.
 
 ## Try the example
 
@@ -161,18 +181,94 @@ storage still matches that consumed value. A later unconsumed change or clear, o
 an unreadable value, still blocks execution. This does not turn cross-tab operations
 into an atomic transaction.
 
-## Build guidance and V1 / V2 boundary
+## From this sample to a real app
 
-The static roadmap follows the [included build sequence](guide.html#build-sequence):
-tenant/app model; owning app and container type; standard developer billing;
-consuming-tenant registration/consent/grants; customer pay-as-you-go when
-applicable; confidential-backend container creation; then file operations and
-expansion. Each step identifies why it matters, its owner, the next in-place
-procedure, and expected evidence. The included guide explains the procedures
-without requiring a visit to a different documentation site. Real administration
-and service operations still require the organization's separately authorized tools.
+The [included build sequence](guide.html#build-sequence) expands these checkpoints.
+They describe work to implement and authorize outside V1, not setup completed by
+reading this README or running a synthetic request.
 
-The feature map and customer handoff are educational guidance only. File
+1. **Plan tenants, ownership, and payer.** The developer or architect chooses an
+   internal single-tenant app or a multitenant customer app, identifies the
+   owning/developer and consuming/customer tenants, and maps each business matter
+   to a container. **Evidence:** A tenant diagram, app/data ownership decision,
+   named admins, and billing owner. See [Plan ownership](guide.html#app-model)
+   and [Choose billing](guide.html#billing-model).
+2. **Register the owning app and create its type.** The developer creates the
+   owning Entra application and one container type. Choose its immutable
+   `trial`, `standard`, or `directToCustomer` classification before creation.
+   Trial is single-tenant evaluation, cannot convert in place to production,
+   and still needs registration. **Evidence:** Actual app/type IDs, type owner,
+   access design, and selected classification. See
+   [Create the app and type](guide.html#container-type).
+3. **Attach standard billing when the developer pays.** The type owner or
+   authorized administrator attaches the developer tenant's Azure subscription
+   and resource group, with the required Azure access, before use. Skip this
+   step for trial and pass-through. **Evidence:** Valid saved billing and a named
+   cost owner. See [Standard billing](guide.html#standard-billing).
+4. **Register and authorize each consuming tenant.** The developer and customer
+   administrator establish the correct service principal, required Graph consent,
+   type registration, and least-privilege app grants. Delegated content access
+   also needs the user's container membership and role. **Evidence:** The exact
+   tenant/app/type, grants, and test-user role; sign-in alone is insufficient.
+   Use bounded propagation retries, not endless retries or fake success. See
+   [Registration](guide.html#registration) and
+   [Authentication and authorization](guide.html#authentication).
+5. **Activate customer billing only for pass-through.** After registration and
+   before access, the consuming tenant's Billing or Global Administrator
+   completes pay-as-you-go activation with the required Azure access. Standard
+   customers skip this step. **Evidence:** Active customer billing, the payer,
+   and cost ownership. See [Customer billing](guide.html#customer-billing).
+6. **Build the confidential backend and first document flow.** The application
+   team creates a real test container, then a folder, a small file upload, a
+   metadata read, and a download. Real container creation needs a confidential
+   client even for delegated access; credentials and token acquisition never
+   belong in static JavaScript or browser storage. Save returned container and
+   DriveItem IDs; the container ID is its Graph drive ID. **Evidence:** Genuine
+   responses, downloaded bytes, allowed/denied access, and approved cleanup.
+   See [Containers](guide.html#containers) and [Files](guide.html#files).
+7. **Add only the product capabilities you can validate.** The application team
+   owns matter stages, approvals, signatures, due dates, and notifications.
+   Membership, Office, preview/search, metadata, governance, and monitoring each
+   need their own integration and validation. **Evidence:** Real feature behavior,
+   actionable errors, diagnostics without secrets, and operational/cost ownership.
+   See [Expand the application](guide.html#expansion).
+
+Application permissions require administrator consent. Delegated
+`FileStorageContainer.Selected` is not inherently admin-consent-only and follows
+tenant policy; delegated registration requires the appropriate consuming-tenant
+administrator. Graph consent, type-level grants, and the delegated user's
+container role are separate access gates.
+
+Real administration and service operations require the organization's separately
+authorized tools. The local guide provides learning context, not a replacement
+for operation-specific product requirements or permission to change a tenant.
+
+## Customer handoff and validation
+
+The **developer/application team** supplies the exact publisher, owning and guest
+app IDs, type ID/name, target tenant model, redirect/sign-in locations, requested
+permissions and their purposes, billing ownership, support contact, data-handling
+boundaries, validation plan, and rollback/test-data cleanup instructions. Never
+include credentials or tokens. See [Prepare the handoff](guide.html#developer-handoff).
+
+The **customer administrator** checks those identities before consent, confirms
+the target tenant, registration, grants, and test-user roles, and activates
+pass-through billing only when applicable. Review sharing, Conditional Access,
+retention, sensitivity, audit, cost, and support expectations with the appropriate
+owners. See [Customer setup](guide.html#customer-setup).
+
+Together, validate the actual customer-tenant path: create/upload/read/download,
+a nonmember's denied access, and a read-only user's forbidden write. Record real
+status/error codes, request or correlation IDs when available, time, operation,
+and expected state effects in secure support records without tokens or document
+content. Confirm admin visibility and approved cleanup. A developer-tenant pass,
+successful sign-in, or synthetic result does not prove customer readiness. See
+[Validation evidence](guide.html#validation) and
+[Troubleshooting](guide.html#troubleshooting).
+
+## V1 now, V2 later
+
+The build roadmap, feature map, and handoff are educational guidance only. File
 operations, membership, Office, preview/search, workflow integrations, governance,
 and monitoring are not enabled controls. Customer validation requires real
 success, forbidden-operation, and error evidence in the authorized target tenant,
@@ -193,7 +289,7 @@ credentials and token acquisition must never live in browser JavaScript/local
 storage. This slice adds no hosting/deployment changes and no assistant, SDK,
 model, or runner dependency. Application navigation is internal-only; external
 runtime assets and service calls remain blocked. The source, local preview, and
-Learn article remain separate from any future hosting deployment.
+sample walkthrough remain separate from any future hosting deployment.
 
 ## Validate
 
