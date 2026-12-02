@@ -1461,7 +1461,7 @@
             "mode": "oauth2",
             "oauth2": {
               "grantType": "authorization_code",
-              "callbackUrl": "http://localhost:8000",
+              "callbackUrl": "{{CallbackUrl}}",
               "authorizationUrl": "https://login.microsoftonline.com/{{ConsumingTenantId}}/oauth2/v2.0/authorize",
               "accessTokenUrl": "https://login.microsoftonline.com/{{ConsumingTenantId}}/oauth2/v2.0/token",
               "refreshTokenUrl": "",
@@ -1496,7 +1496,7 @@
                 "mode": "oauth2",
                 "oauth2": {
                   "grantType": "authorization_code",
-                  "callbackUrl": "http://localhost:8000",
+                  "callbackUrl": "{{CallbackUrl}}",
                   "authorizationUrl": "https://login.microsoftonline.com/{{ConsumingTenantId}}/oauth2/v2.0/authorize",
                   "accessTokenUrl": "https://login.microsoftonline.com/{{ConsumingTenantId}}/oauth2/v2.0/token",
                   "refreshTokenUrl": "",
@@ -2162,7 +2162,7 @@
                 "mode": "oauth2",
                 "oauth2": {
                   "grantType": "authorization_code",
-                  "callbackUrl": "https://oauth.pstmn.io/v1/browser-callback",
+                  "callbackUrl": "{{CallbackUrl}}",
                   "authorizationUrl": "https://login.microsoftonline.com/{{ConsumingTenantId}}/oauth2/v2.0/authorize",
                   "accessTokenUrl": "https://login.microsoftonline.com/{{ConsumingTenantId}}/oauth2/v2.0/token",
                   "refreshTokenUrl": "",
@@ -5285,6 +5285,13 @@
           "enabled": true,
           "secret": false,
           "type": "text"
+        },
+        {
+          "name": "CallbackUrl",
+          "value": "https://oauth.pstmn.io/v1/callback",
+          "enabled": true,
+          "secret": false,
+          "type": "text"
         }
       ],
       "name": "Sample-Environment"
@@ -5296,7 +5303,7 @@
         "mode": "none"
       },
       "script": {
-        "req": "// Download required library\nif (!bru.getEnvVar('jsrsasign-js')) {\n  console.log('downloading RSA library');\n  const axios = require('axios');\n  const response = await axios.get(\n    'https://kjur.github.io/jsrsasign/jsrsasign-all-min.js',\n  );\n  ///console.log(response.data);\n  console.log('Downloaded RSA library');\n  // Why encode and decode the RSA library?\n  // 1. Environments can't be loaded if they have new lines.\n  // 2. Bruno doesn't detect changes made to env vars through a script.\n  // 3. Therefore, changes made to env vars through a script are not saved.\n  // 4. The RSA library has new lines\n  // 5. if for some reason a user makes changes to the environment\n  //    then all current environment vars are saved, including the RSA libray,\n  //    which makes the environment file \"not loadable\"\n  // 6. Encoding converts the data into a single (very large) line\n  // 7. Problem solved  \n  let encodedJsRsa = encodeURI(response.data);\n  bru.setEnvVar('jsrsasign-js', encodedJsRsa);\n}\n\nif (!bru.getEnvVar('GraphUrl') && !bru.getGlobalEnvVar('GraphUrl'))\n{\n  bru.setVar('GraphUrl', 'https://graph.microsoft.com')\n}",
+        "req": "// Download required library\nif (!bru.getEnvVar('jsrsasign-js')) {\n  console.log('downloading RSA library');\n  const axios = require('axios');\n  const response = await axios.get(\n    'https://kjur.github.io/jsrsasign/jsrsasign-all-min.js',\n  );\n  ///console.log(response.data);\n  console.log('Downloaded RSA library');\n  // Why encode and decode the RSA library?\n  // 1. Environments can't be loaded if they have new lines.\n  // 2. Bruno doesn't detect changes made to env vars through a script.\n  // 3. Therefore, changes made to env vars through a script are not saved.\n  // 4. The RSA library has new lines\n  // 5. if for some reason a user makes changes to the environment\n  //    then all current environment vars are saved, including the RSA libray,\n  //    which makes the environment file \"not loadable\"\n  // 6. Encoding converts the data into a single (very large) line\n  // 7. Problem solved  \n  let encodedJsRsa = encodeURI(response.data);\n  bru.setEnvVar('jsrsasign-js', encodedJsRsa);\n}\n\nif (!bru.getEnvVar('GraphUrl') && !bru.getGlobalEnvVar('GraphUrl'))\n{\n  bru.setVar('GraphUrl', 'https://graph.microsoft.com')\n}\n\nif (!bru.getEnvVar('CallbackUrl') && !bru.getGlobalEnvVar('CallbackUrl'))\n{\n  bru.setVar('CallbackUrl', 'https://oauth.pstmn.io/v1/callback')\n}",
         "res": "if (res.body.access_token) {\n  bru.setEnvVar(\"DelegatedGraphToken\", res.body.access_token);\n}"
       }
     }
