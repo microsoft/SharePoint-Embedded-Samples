@@ -11,6 +11,6 @@ The official [`@microsoft/spe-mcp` package documentation](https://www.npmjs.com/
 
 If you already use this sample, migrate your MCP client configuration to the official server by following that documentation. The sample's configuration is not a migration guide for the official server.
 
-## Historical source only
+## Sample removed
 
-This directory was renamed from `AI/mcp-server` to `AI/mcp-server-deprecated` to make its status explicit. Its source code is retained for historical reference only; the previous setup and deployment guide has been removed to avoid directing users to deploy the deprecated sample.
+The sample implementation, configuration, and deployment files have been removed. This directory replaces `AI/mcp-server` and contains only this deprecation announcement.
