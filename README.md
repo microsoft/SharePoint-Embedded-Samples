@@ -40,7 +40,7 @@ Samples and assets for integrating SharePoint Embedded with AI tools and service
 
 | Folder | Description |
 |--------|-------------|
-| [mcp-server](./AI/mcp-server) | MCP server exposing 60+ SharePoint Embedded tools to AI coding tools (Claude, Cursor, GitHub Copilot) |
+| [mcp-server-deprecated](./AI/mcp-server-deprecated) | **DEPRECATED - no longer maintained.** Use the official SharePoint Embedded MCP server, [`@microsoft/spe-mcp`](https://www.npmjs.com/package/@microsoft/spe-mcp), instead. |
 | [ocr](./AI/ocr) | Webhook-triggered document processing using Azure Document Intelligence |
 | [copilot](./AI/copilot) | Microsoft Copilot extensibility assets |
 | [prompts](./AI/prompts) | Prompt templates |
