@@ -22,6 +22,6 @@ The VS Code extension offers to add `https://oauth.pstmn.io/v1/callback` to your
 
 ## Sign in
 
-The **Delegated**, **ContainerType** and **ContainerTypeRegistration** folders each request a token with different permissions, so Bruno signs in separately for each folder the first time you use it. `FileStorageContainerType.Manage.All` and `FileStorageContainerTypeReg.Manage.All` may also require an administrator to consent.
+The **Delegated**, **ContainerType** and **ContainerTypeRegistration** folders each request a token with different permissions, so Bruno signs in separately for each folder the first time you use it, and Microsoft Entra asks you to consent to each new permission once. `FileStorageContainerType.Manage.All` and `FileStorageContainerTypeReg.Manage.All` may require an administrator to consent.
 
-To avoid a separate consent prompt per folder, use **Pre-authorize** when the SharePoint Embedded VS Code extension exports the environment. An administrator then grants tenant-wide consent once for all permissions the collection uses.
+Leave Bruno's **Use system browser for OAuth** preference off. Bruno's sign-in window then captures the redirect to `CallbackUrl`, including the consent prompt. This preference applies to all of Bruno, not just this collection.
