@@ -31,6 +31,18 @@
 			"value": "",
 			"type": "default",
 			"enabled": true
+		},
+		{
+			"key": "GraphUrl",
+			"value": "https://graph.microsoft.com",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "CallbackUrl",
+			"value": "https://oauth.pstmn.io/v1/callback",
+			"type": "default",
+			"enabled": true
 		}
 	],
 	"_postman_variable_scope": "environment",
