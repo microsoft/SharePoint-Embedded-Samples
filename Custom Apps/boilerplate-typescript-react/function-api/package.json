@@ -21,7 +21,7 @@
     "@microsoft/microsoft-graph-client": "^3.0.7",
     "@microsoft/microsoft-graph-types": "^2.43.1",
     "@types/jsonwebtoken": "^9.0.10",
-    "axios": "^1.18.1",
+    "axios": "^1.22.0",
     "jsonwebtoken": "^9.0.3",
     "node-fetch": "^3.3.2"
   },
